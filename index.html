@@ -120,7 +120,8 @@ main{padding-block:4px 64px}
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#1c1c1b;color:#fff}
 .badge.vid{background:var(--red)}
 .badge.rf{background:#33689f}
-.badge.last{background:#d88431;color:#1c1c1b}
+.badge.soon{background:#d88431;color:#1c1c1b}
+.soon-tag{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#d88431;color:#1c1c1b;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:middle}
 .dots{position:absolute;right:10px;bottom:10px;display:flex;gap:4px}
 .dot{width:13px;height:13px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.22);flex:none}
 .body{padding:13px 15px 15px;display:grid;grid-template-rows:auto auto auto;gap:8px;min-width:0}
@@ -337,7 +338,7 @@ const playSvg = c=>`<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden=
 function card(p){
   const dots=p.cols.length>1?`<div class="dots">${p.cols.map(c=>`<span class="dot" style="background:${c.c}" title="${esc(c.name)}"></span>`).join("")}</div>`:"";
   const n=p.m?p.m.n:0;
-  const badges=(n>1||(p.m&&p.m.v))?`<div class="badges">${n>1?`<span class="badge">${n} fotos</span>`:""}${p.m&&p.m.v?`<span class="badge vid">${playSvg()} Video</span>`:""}</div>`:"";
+  const badges=(p.pr||n>1||(p.m&&p.m.v))?`<div class="badges">${p.pr?`<span class="badge soon">Próximamente</span>`:""}${n>1?`<span class="badge">${n} fotos</span>`:""}${p.m&&p.m.v?`<span class="badge vid">${playSvg()} Video</span>`:""}</div>`:"";
   const pic = p.m ? `<img src="m/${p.s}/c.webp" alt="${esc(p.t)} GTC ${esc(p.c)}" loading="lazy" decoding="async" width="440" height="440">`
     : `<div class="ph">${gtcSvg()}<span>Foto próximamente</span></div>`;
   return `<button class="card" data-p="${p.s}" aria-label="${esc(p.c)}, ${esc(p.t)}. Ver ficha">
@@ -399,7 +400,7 @@ function openP(slug){
   dlg.innerHTML=`<div class="sheet">
     <div class="gal" id="gal"></div>
     <div class="info">
-      <div class="info-top"><div><div class="eyebrow"><b style="--c:${lc(p.l)}">${esc(L.n)}</b>${esc(S.n)}${p.rf?" · Rising Frost":""}</div><h3 id="dlg-code">${esc(p.c)}${p.nm?`<small>${esc(p.nm)}</small>`:""}</h3></div><button class="close" aria-label="Cerrar ficha" data-close><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="info-top"><div><div class="eyebrow"><b style="--c:${lc(p.l)}">${esc(L.n)}</b>${esc(S.n)}${p.rf?" · Rising Frost":""}${p.pr?`<span class="soon-tag">Próximamente</span>`:""}</div><h3 id="dlg-code">${esc(p.c)}${p.nm?`<small>${esc(p.nm)}</small>`:""}</h3></div><button class="close" aria-label="Cerrar ficha" data-close><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <p class="summary">${esc(p.sum)}</p>
       <div class="cta"><a class="wa" href="https://wa.me/5491144771886?text=${encodeURIComponent(`Hola, quiero consultar por el producto ${brand} ${p.c} (${p.t}).`)}" target="_blank" rel="noopener">Consultar por WhatsApp</a><a class="ml" href="mailto:info@gtcribbon.com?subject=${encodeURIComponent(`Consulta ${brand} ${p.c}`)}">Consultar por mail</a></div>
       ${p.n?`<p class="note">${esc(p.n)}</p>`:""}
