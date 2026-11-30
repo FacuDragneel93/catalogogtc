@@ -24,6 +24,12 @@ body{font-family:Montserrat,system-ui,sans-serif;color:#1d1d1c;font-size:7pt;lin
 .ft{position:absolute;left:10mm;right:10mm;bottom:6.5mm;display:flex;justify-content:space-between;align-items:center;font-size:6pt;color:var(--muted);letter-spacing:.06em}
 .ft b{font-size:8pt;color:#1d1d1c;font-weight:800}
 .body{position:absolute;left:10mm;right:10mm;top:17mm;bottom:13mm;overflow:hidden}
+/* zoom = escala de letra/foto elegida en build() para llenar las páginas sin sumar hojas */
+.zw{display:flow-root;width:calc(128mm / var(--z,1));zoom:var(--z,1)}
+/* cuando una línea empieza a mitad de página (la anterior terminó corta) */
+.lsep{display:flex;align-items:center;gap:2.2mm;margin:2mm 0 1mm;padding:1.6mm 0 1.2mm;border-top:.35mm solid var(--lc);font-weight:800;font-size:8pt;letter-spacing:.28em;text-transform:uppercase;color:var(--lc)}
+.lsep i{display:block;width:3mm;height:3mm;border-radius:.8mm;background:var(--lc)}
+.hd .lns{display:flex;gap:6mm}
 
 .sub{display:flex;align-items:baseline;gap:2mm;margin:1.5mm 0 1mm;padding-top:1mm}
 .sub h2{margin:0;font-size:10.5pt;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
@@ -42,13 +48,13 @@ body{font-family:Montserrat,system-ui,sans-serif;color:#1d1d1c;font-size:7pt;lin
 .sum{margin:1mm 0 0;font-size:6.5pt;line-height:1.25;color:#3c3b38;font-weight:500}
 .hl{display:flex;gap:1.4mm;margin-top:1.5mm}
 .hl div{flex:1;min-width:0;background:var(--chip);border-radius:1.4mm;padding:.9mm 1.4mm .8mm}
-.hl b{display:block;font-size:8.5pt;font-weight:800;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl b{display:block;font-size:8.5pt;font-weight:800;line-height:1.05}
 .hl b small{font-size:5.6pt;font-weight:700;margin-left:.4mm}
 .hl span{display:block;font-size:5pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.4mm}
 
 .specs{columns:2;column-gap:5mm;margin-top:1.6mm;font-size:6pt;line-height:1.22}
 .gl{font-size:5.8pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lc);padding:.4mm 0 .5mm;break-after:avoid}
-.r{display:grid;grid-template-columns:40% 60%;gap:1.2mm;padding:.3mm 0;border-bottom:.2mm dotted #d6d5d0;break-inside:avoid}
+.r{display:grid;grid-template-columns:40% minmax(0,1fr);gap:1.2mm;padding:.3mm 0;border-bottom:.2mm dotted #d6d5d0;break-inside:avoid}
 .r dt{color:var(--muted);font-weight:500}
 .r dd{margin:0;font-weight:600}
 .sku{margin-top:1.3mm;display:flex;flex-wrap:wrap;gap:1mm 3mm;font-size:6.2pt}
@@ -98,7 +104,7 @@ body{font-family:Montserrat,system-ui,sans-serif;color:#1d1d1c;font-size:7pt;lin
 .back .lines{position:absolute;left:14mm;right:14mm;bottom:14mm;display:flex;justify-content:center;gap:1.2mm}
 .back .lines span{font-size:5.6pt;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:1.2mm 2.4mm;border-radius:1.6mm;background:var(--c)}
 
-#measure{position:absolute;left:-9999px;top:0;width:128mm}
+#measure{position:absolute;left:-9999px;top:0}
 </style>
 <body>
 <div id="measure"></div>
@@ -137,31 +143,75 @@ function prodHTML(p){
 }
 const subHTML=(s,n)=>`<div class="sub"><h2>${esc(s.n)}</h2><span>${n} ${n===1?"producto":"productos"}</span></div>`;
 
-function build(){
+// Máximo de páginas de la revista (8 hojas A4). El armado agranda letra y fotos
+// todo lo posible sin pasarse de este total.
+const MAX_PAGES=32;
+const ZMIN=0.9, ZMAX=1.5;
+const PAGE_GROW=1.25; // cada página puede agrandarse hasta 25 % más que la escala base para llenarse
+const SHARE=0.5;     // si una línea termina usando menos de la mitad de la página, la siguiente arranca ahí
+const lsepHTML=L=>`<div class="lsep" style="--lc:${LC[L.id]}"><i></i>${esc(L.n)}</div>`;
+
+// Arma las páginas de contenido con una escala z. Cada línea arranca en página nueva;
+// dentro de la línea, si un producto no entra, se adelanta otro (de cualquier
+// categoría de la línea) que sí entre, para no dejar huecos.
+function paginate(z){
   const meas=document.getElementById("measure");
-  const probe=document.createElement("div"); probe.style.height="180mm"; meas.appendChild(probe);
-  const H=probe.getBoundingClientRect().height; probe.remove();
-  const h=html=>{meas.innerHTML=html;const r=meas.firstElementChild.getBoundingClientRect().height;return r;};
-  // contenido por línea; cada línea arranca en página nueva
-  const content=[]; // {line, html[]}
-  const toc=[];
+  meas.innerHTML=`<div class="zw" style="--z:${z}"></div>`;
+  const zw=meas.firstElementChild;
+  const H=180*96/25.4; // alto útil (.body) en px
+  // alto real de cada bloque, con sus márgenes (.zw es flow-root); la suma queda apenas
+  // por encima de lo real, así ninguna página se pasa a la escala base
+  const h=html=>{zw.innerHTML=html;return zw.getBoundingClientRect().height;};
+  const gap=0, subGap=0;
+  const content=[], toc=[];
+  let page=null, used=0;
   for(const L of LINES){
-    let page=null, used=0;
-    const newPage=()=>{page={line:L.id,items:[]};content.push(page);used=0;};
-    newPage();
     const tl={L,subs:[]}; toc.push(tl);
+    // si la línea anterior terminó en una página casi vacía, esta línea arranca ahí mismo
+    let carry=page && used<SHARE*H;
+    if(carry){const sep=lsepHTML(L), sH=h(sep)+subGap; if(used+sH>H) carry=false; else {page.items.push(sep);page.lines.push(L.id);used+=sH;}}
+    const queue=[];
     for(const S of SUBS.filter(s=>s.l===L.id)){
       const ps=P.filter(p=>p.u===S.id); if(!ps.length) continue;
-      const sh=subHTML(S,ps.length), shH=h(sh)+6;
-      ps.forEach((p,i)=>{
-        const ph=prodHTML(p), pH=h(ph)+2;
-        const need=(i===0?shH:0)+pH;
-        if(used+need>H && page.items.length) newPage();
-        if(i===0){page.items.push(sh);used+=shH;tl.subs.push({S,n:ps.length,page})}
-        page.items.push(ph);used+=pH;
-      });
+      const sh=subHTML(S,ps.length), shH=h(sh)+subGap;
+      tl.subs.push({S,n:ps.length,page:null});
+      ps.forEach(p=>{const html=prodHTML(p);queue.push({S,sh,shH,html,hH:h(html)+gap});});
+    }
+    let lastS=null; // categoría del último producto colocado (para repetir el título si cambia)
+    while(queue.length){
+      if(!carry){page={line:L.id,lines:[L.id],items:[]}; content.push(page); used=0;}
+      carry=false;
+      for(;;){
+        const need=q=>q.hH+(q.S!==lastS?q.shH:0);
+        let i=queue.findIndex(q=>used+need(q)<=H);
+        if(i<0){ if(page.items.length) break; i=0; } // si no entra en página vacía, va igual
+        const q=queue.splice(i,1)[0];
+        if(q.S!==lastS){page.items.push(q.sh);}
+        used+=need(q); page.items.push(q.html); lastS=q.S;
+        const t=tl.subs.find(s=>s.S===q.S); if(!t.page) t.page=page;
+      }
     }
   }
+  return {content,toc};
+}
+
+function build(){
+  // busca la escala más grande que entra en MAX_PAGES
+  const fits=z=>2+paginate(z).content.length+1<=MAX_PAGES;
+  let lo=ZMIN, hi=ZMAX;
+  if(fits(hi)) lo=hi; else for(let k=0;k<10;k++){const m=(lo+hi)/2; if(fits(m)) lo=m; else hi=m;}
+  const Z=Math.floor(lo*1000)/1000;
+  const {content,toc}=paginate(Z);
+  // después, cada página agranda su contenido hasta ocupar el alto disponible
+  const meas=document.getElementById("measure"), H=180*96/25.4;
+  for(const pg of content){
+    const hz=z=>{meas.innerHTML=`<div class="zw" style="--z:${z}">${pg.items.join("")}</div>`;return meas.firstElementChild.getBoundingClientRect().height;};
+    let a=Z*0.9, b=Z*PAGE_GROW;
+    if(hz(b)<=H) a=b; else for(let k=0;k<9;k++){const m=(a+b)/2; if(hz(m)<=H) a=m; else b=m;}
+    pg.z=Math.floor(a*1000)/1000;
+  }
+  meas.remove();
+  window.__zoom=Z; window.__pageZoom=content.map(pg=>pg.z);
   // armado: tapa, índice, contenido, notas (relleno a múltiplo de 4), contratapa
   const firstContent=3;
   content.forEach((pg,i)=>pg.num=firstContent+i);
@@ -173,15 +223,14 @@ function build(){
   for(let i=0;i<fill;i++) pages.push(notesHTML(firstContent+content.length+i));
   pages.push(backHTML());
   document.getElementById("out").innerHTML=pages.join("");
-  meas.remove();
   document.title=`Catálogo GTC 2026 · ${total} páginas`;
   window.__pages=total; document.body.dataset.ready="1";
 }
 function innerHTML(pg){
-  const L=LINES.find(l=>l.id===pg.line);
+  const lns=pg.lines.map(id=>`<div class="ln" style="--lc:${LC[id]}"><i></i>${esc(LINES.find(l=>l.id===id).n)}</div>`).join("");
   return `<section class="page" style="--lc:${LC[pg.line]}">
-    <div class="hd"><div class="ln"><i></i>${esc(L.n)}</div><img src="../gtc.png" alt="GTC"></div>
-    <div class="body">${pg.items.join("")}</div>
+    <div class="hd"><div class="lns">${lns}</div><img src="../gtc.png" alt="GTC"></div>
+    <div class="body"><div class="zw" style="--z:${pg.z}">${pg.items.join("")}</div></div>
     <div class="ft">${pg.num%2? `<span>GTC · Catálogo 2026</span><b>${pg.num}</b>`:`<b>${pg.num}</b><span>GTC · Catálogo 2026</span>`}</div>
   </section>`;
 }
