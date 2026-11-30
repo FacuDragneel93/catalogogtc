@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Catálogo GTC 2026 · Revista A5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&display=swap">
+<style>
+/* Revista A5 (A4 doblada al medio). Cada .page = 1 carilla A5. El armado en A4 (imposición) se hace aparte. */
+@page{size:148mm 210mm;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0;background:#8a8a88}
+body{font-family:Montserrat,system-ui,sans-serif;color:#1d1d1c;font-size:7pt;line-height:1.3}
+:root{--red:#c12c2a;--orange:#d88431;--muted:#6b6a66;--line:#e4e3df;--chip:#f3f2ef;
+  --l-office:#2e2e2d;--l-gaming:#33689f;--l-audio:#c12c2a;--l-conect:#d88431;--l-acc:#6f7a52}
+.page{width:148mm;height:210mm;position:relative;overflow:hidden;background:#fff;break-after:page;margin:0 auto}
+@media screen{.page{margin:8mm auto;box-shadow:0 2mm 6mm rgba(0,0,0,.35)}}
+
+/* ---------- interior ---------- */
+.hd{position:absolute;left:10mm;right:10mm;top:7mm;height:7mm;display:flex;align-items:center;justify-content:space-between;border-bottom:.35mm solid var(--lc)}
+.hd .ln{display:flex;align-items:center;gap:2.2mm;font-weight:800;font-size:8pt;letter-spacing:.28em;text-transform:uppercase;color:var(--lc)}
+.hd .ln i{display:block;width:3mm;height:3mm;border-radius:.8mm;background:var(--lc)}
+.hd img{height:4.6mm;filter:brightness(0);opacity:.85}
+.ft{position:absolute;left:10mm;right:10mm;bottom:6.5mm;display:flex;justify-content:space-between;align-items:center;font-size:6pt;color:var(--muted);letter-spacing:.06em}
+.ft b{font-size:8pt;color:#1d1d1c;font-weight:800}
+.body{position:absolute;left:10mm;right:10mm;top:17mm;bottom:13mm;overflow:hidden}
+
+.sub{display:flex;align-items:baseline;gap:2mm;margin:1.5mm 0 1mm;padding-top:1mm}
+.sub h2{margin:0;font-size:10.5pt;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+.sub span{font-size:6pt;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+
+.prod{padding:2mm 0 2.2mm;border-top:.25mm solid var(--line)}
+.sub + .prod{border-top-color:transparent}
+.top{display:grid;grid-template-columns:26mm 1fr;gap:3.5mm;align-items:start}
+.ph{width:26mm;height:26mm;border:.25mm solid var(--line);border-radius:2.5mm;overflow:hidden;background:#fff;display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:contain}
+.ph .none{width:60%;filter:brightness(0);opacity:.15}
+.idrow{display:flex;align-items:center;gap:2mm;flex-wrap:wrap}
+.code{font-size:12.5pt;font-weight:900;letter-spacing:-.01em;line-height:1}
+.soon{font-size:5.6pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--orange);color:#1d1d1c;border-radius:5mm;padding:.6mm 2mm}
+.type{margin-top:.9mm;font-size:6.3pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--lc)}
+.sum{margin:1mm 0 0;font-size:6.5pt;line-height:1.25;color:#3c3b38;font-weight:500}
+.hl{display:flex;gap:1.4mm;margin-top:1.5mm}
+.hl div{flex:1;min-width:0;background:var(--chip);border-radius:1.4mm;padding:.9mm 1.4mm .8mm}
+.hl b{display:block;font-size:8.5pt;font-weight:800;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl b small{font-size:5.6pt;font-weight:700;margin-left:.4mm}
+.hl span{display:block;font-size:5pt;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.4mm}
+
+.specs{columns:2;column-gap:5mm;margin-top:1.6mm;font-size:6pt;line-height:1.22}
+.gl{font-size:5.8pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lc);padding:.4mm 0 .5mm;break-after:avoid}
+.r{display:grid;grid-template-columns:40% 60%;gap:1.2mm;padding:.3mm 0;border-bottom:.2mm dotted #d6d5d0;break-inside:avoid}
+.r dt{color:var(--muted);font-weight:500}
+.r dd{margin:0;font-weight:600}
+.sku{margin-top:1.3mm;display:flex;flex-wrap:wrap;gap:1mm 3mm;font-size:6.2pt}
+.sku b{font-weight:800;letter-spacing:.08em;font-size:5.6pt;color:var(--muted);text-transform:uppercase}
+.sku span{font-weight:700}
+.sku em{font-style:normal;color:var(--muted);font-weight:500}
+.note{margin-top:1.2mm;font-size:5.8pt;color:var(--muted);font-style:italic}
+
+/* ---------- tapa ---------- */
+.cover{background:#120d22;color:#fff}
+.cover .img{position:absolute;inset:0;background:url(../hero.webp) 72% center/cover no-repeat}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,10,28,.92) 0%,rgba(14,10,28,.55) 38%,rgba(14,10,28,.1) 60%,rgba(14,10,28,.85) 100%)}
+.tab{position:absolute;left:12mm;top:0;background:var(--red);border-radius:0 0 5mm 5mm;padding:7mm 6mm 6mm;text-align:center}
+.tab small{display:block;font-size:7pt;font-weight:600;letter-spacing:.42em;padding-left:.42em;margin-bottom:2.4mm}
+.tab img{width:30mm;display:block}
+.cover h1{position:absolute;left:12mm;right:12mm;top:52mm;margin:0;font-size:27pt;line-height:.98;font-weight:800;font-style:italic;letter-spacing:-.02em}
+.cover h1 u{text-decoration-color:var(--red);text-decoration-thickness:1.4mm;text-underline-offset:1.8mm}
+.cover .lead{position:absolute;left:12mm;right:40mm;top:84mm;margin:0;font-size:8.5pt;font-weight:500;color:rgba(255,255,255,.85)}
+.cover .year{position:absolute;left:12mm;bottom:12mm;font-size:9pt;font-weight:800;letter-spacing:.3em}
+.cover .tabs{position:absolute;right:12mm;bottom:11mm;display:flex;flex-direction:column;align-items:flex-end;gap:1.2mm}
+.cover .tabs span{font-size:6pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:1.2mm 3mm;border-radius:1.6mm;background:var(--c)}
+
+/* ---------- índice ---------- */
+.toc{position:absolute;left:12mm;right:12mm;top:14mm;bottom:12mm}
+.toc h2{margin:0 0 1mm;font-size:20pt;font-weight:900;font-style:italic;letter-spacing:-.01em}
+.toc .intro{margin:0 0 6mm;font-size:7.5pt;color:#3c3b38;max-width:100mm}
+.tl{margin-bottom:4.2mm}
+.tl h3{display:flex;align-items:center;gap:2mm;margin:0 0 1.2mm;font-size:8pt;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--lc)}
+.tl h3 i{display:block;width:3mm;height:3mm;border-radius:.8mm;background:var(--lc)}
+.te{display:flex;align-items:baseline;gap:2mm;font-size:8pt;padding:.8mm 0;font-weight:600}
+.te .dots{flex:1;border-bottom:.3mm dotted #b9b8b3;transform:translateY(-.8mm)}
+.te em{font-style:normal;color:var(--muted);font-size:6.5pt;font-weight:500}
+.te b{font-weight:800;min-width:6mm;text-align:right}
+.box{position:absolute;left:0;right:0;bottom:0;border-radius:3mm;background:var(--chip);padding:4mm 5mm;display:flex;gap:5mm;align-items:center}
+.box .t{font-size:6.5pt;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.box p{margin:.6mm 0 0;font-size:7.5pt;font-weight:600}
+
+/* ---------- notas / contratapa ---------- */
+.notes .body{top:24mm}.notes .body div{height:8mm;border-bottom:.3mm solid #d6d5d0}
+.notes h2{position:absolute;left:10mm;top:15mm;margin:0;font-size:12pt;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.back{background:#1d1d1c;color:#fff}
+.back .tab{left:50%;transform:translateX(-50%)}
+.back .inner{position:absolute;left:14mm;right:14mm;top:70mm;text-align:center}
+.back h2{margin:0 0 4mm;font-size:16pt;font-weight:900;font-style:italic}
+.back .c{font-size:9pt;font-weight:600;line-height:1.8}
+.back .c b{display:block;font-size:6.5pt;letter-spacing:.24em;text-transform:uppercase;color:var(--orange);margin-top:4mm}
+.back .lines{position:absolute;left:14mm;right:14mm;bottom:14mm;display:flex;justify-content:center;gap:1.2mm}
+.back .lines span{font-size:5.6pt;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:1.2mm 2.4mm;border-radius:1.6mm;background:var(--c)}
+
+#measure{position:absolute;left:-9999px;top:0;width:128mm}
+</style>
+<body>
+<div id="measure"></div>
+<div id="out"></div>
+<script src="../data.js"></script>
+<script src="../media.js"></script>
+<script>
+const LINES=[{id:"office",n:"Oficina"},{id:"gaming",n:"Gaming"},{id:"audio",n:"Audio"},{id:"conect",n:"Conectividad"},{id:"acc",n:"Accesorios"}];
+const SUBS=[["kits","office","Kits teclado + mouse"],["teclados","office","Teclados"],["mouse","office","Mouse"],["pads","office","Mousepads"],
+ ["gkb","gaming","Teclados y kits gamer"],["gms","gaming","Mouse gamer"],["ghs","gaming","Headsets gamer"],["gplay","gaming","Joystick y escritorio"],
+ ["auris","audio","Auriculares y micrófonos"],["parlantes","audio","Parlantes"],
+ ["hubs","conect","Hubs y adaptadores"],["cables","conect","Cables"],["carga","conect","Carga"],
+ ["soportes","acc","Soportes para celular"],["notebook","acc","Notebook"],["limpieza","acc","Limpieza y mantenimiento"],["oficina","acc","Oficina y hogar"]].map(([id,l,n])=>({id,l,n}));
+const LC={office:"#2e2e2d",gaming:"#33689f",audio:"#c12c2a",conect:"#d88431",acc:"#6f7a52"};
+const esc=s=>String(s??"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const P=window.GP;
+
+function prodHTML(p){
+  const m=window.GM[p.s];
+  const ph=m?`<img src="img/${p.s}.jpg" alt="">`:`<img class="none" src="../gtc.png" alt="">`;
+  const hl=(p.hl||[]).slice(0,3).map(h=>`<div><b>${esc(h[0])}${h[1]?`<small>${esc(h[1])}</small>`:""}</b><span>${esc(h[2])}</span></div>`).join("");
+  const groups=p.g||[], multi=groups.length>1;
+  const specs=groups.map(g=>(multi?`<div class="gl">${esc(g[0])}</div>`:"")+g[1].map(r=>`<div class="r"><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join("")).join("");
+  const sku=(p.k||[]).map(k=>`<span>${esc(k[0])}${k[1]?` <em>${esc(k[1])}</em>`:""}</span>`).join("");
+  return `<div class="prod" style="--lc:${LC[p.l]}">
+    <div class="top"><div class="ph">${ph}</div><div>
+      <div class="idrow"><span class="code">${esc(p.c)}</span>${p.pr?`<span class="soon">Próximamente</span>`:""}</div>
+      <div class="type">${esc(p.t)}</div>
+      ${p.sum?`<p class="sum">${esc(p.sum)}</p>`:""}
+      ${hl?`<div class="hl">${hl}</div>`:""}
+    </div></div>
+    ${specs?`<dl class="specs">${specs}</dl>`:""}
+    ${sku?`<div class="sku"><b>SKU</b>${sku}</div>`:""}
+    ${p.n?`<div class="note">${esc(p.n)}</div>`:""}
+  </div>`;
+}
+const subHTML=(s,n)=>`<div class="sub"><h2>${esc(s.n)}</h2><span>${n} ${n===1?"producto":"productos"}</span></div>`;
+
+function build(){
+  const meas=document.getElementById("measure");
+  const probe=document.createElement("div"); probe.style.height="180mm"; meas.appendChild(probe);
+  const H=probe.getBoundingClientRect().height; probe.remove();
+  const h=html=>{meas.innerHTML=html;const r=meas.firstElementChild.getBoundingClientRect().height;return r;};
+  // contenido por línea; cada línea arranca en página nueva
+  const content=[]; // {line, html[]}
+  const toc=[];
+  for(const L of LINES){
+    let page=null, used=0;
+    const newPage=()=>{page={line:L.id,items:[]};content.push(page);used=0;};
+    newPage();
+    const tl={L,subs:[]}; toc.push(tl);
+    for(const S of SUBS.filter(s=>s.l===L.id)){
+      const ps=P.filter(p=>p.u===S.id); if(!ps.length) continue;
+      const sh=subHTML(S,ps.length), shH=h(sh)+6;
+      ps.forEach((p,i)=>{
+        const ph=prodHTML(p), pH=h(ph)+2;
+        const need=(i===0?shH:0)+pH;
+        if(used+need>H && page.items.length) newPage();
+        if(i===0){page.items.push(sh);used+=shH;tl.subs.push({S,n:ps.length,page})}
+        page.items.push(ph);used+=pH;
+      });
+    }
+  }
+  // armado: tapa, índice, contenido, notas (relleno a múltiplo de 4), contratapa
+  const firstContent=3;
+  content.forEach((pg,i)=>pg.num=firstContent+i);
+  let total=2+content.length+1; const fill=(4-total%4)%4; total+=fill;
+  const pages=[];
+  pages.push(coverHTML());
+  pages.push(tocHTML(toc));
+  content.forEach(pg=>pages.push(innerHTML(pg)));
+  for(let i=0;i<fill;i++) pages.push(notesHTML(firstContent+content.length+i));
+  pages.push(backHTML());
+  document.getElementById("out").innerHTML=pages.join("");
+  meas.remove();
+  document.title=`Catálogo GTC 2026 · ${total} páginas`;
+  window.__pages=total; document.body.dataset.ready="1";
+}
+function innerHTML(pg){
+  const L=LINES.find(l=>l.id===pg.line);
+  return `<section class="page" style="--lc:${LC[pg.line]}">
+    <div class="hd"><div class="ln"><i></i>${esc(L.n)}</div><img src="../gtc.png" alt="GTC"></div>
+    <div class="body">${pg.items.join("")}</div>
+    <div class="ft">${pg.num%2? `<span>GTC · Catálogo 2026</span><b>${pg.num}</b>`:`<b>${pg.num}</b><span>GTC · Catálogo 2026</span>`}</div>
+  </section>`;
+}
+function coverHTML(){
+  return `<section class="page cover"><div class="img"></div><div class="shade"></div>
+    <div class="tab"><small>CATÁLOGO</small><img src="../gtc.png" alt="GTC"></div>
+    <h1>Periféricos para<br><u>trabajar</u> y jugar</h1>
+    <p class="lead">Teclados, mouse, audio, conectividad y accesorios de la línea GTC, con especificaciones y SKU de cada producto.</p>
+    <div class="year">2026</div>
+    <div class="tabs">${LINES.map(l=>`<span style="--c:${LC[l.id]}">${l.n}</span>`).join("")}</div>
+  </section>`;
+}
+function tocHTML(toc){
+  return `<section class="page"><div class="toc">
+    <h2>Contenido</h2>
+    <p class="intro">Productos agrupados por línea y categoría. Cada ficha incluye la foto principal, las especificaciones y los SKU para pedir.</p>
+    ${toc.map(t=>`<div class="tl" style="--lc:${LC[t.L.id]}"><h3><i></i>${esc(t.L.n)}</h3>
+      ${t.subs.map(s=>`<div class="te">${esc(s.S.n)} <em>${s.n}</em><span class="dots"></span><b>${s.page.num}</b></div>`).join("")}</div>`).join("")}
+    <div class="box"><div><div class="t">Consultas y pedidos</div><p>WhatsApp +54 9 11 4477-1886 · info@gtcribbon.com</p></div></div>
+  </div><div class="ft"><b>2</b><span>GTC · Catálogo 2026</span></div></section>`;
+}
+function notesHTML(n){
+  return `<section class="page notes"><h2>Notas</h2><div class="body">${"<div></div>".repeat(21)}</div>
+    <div class="ft">${n%2?`<span>GTC · Catálogo 2026</span><b>${n}</b>`:`<b>${n}</b><span>GTC · Catálogo 2026</span>`}</div></section>`;
+}
+function backHTML(){
+  return `<section class="page back"><div class="tab"><small>CATÁLOGO</small><img src="../gtc.png" alt="GTC"></div>
+    <div class="inner"><h2>Consultas y pedidos</h2>
+      <div class="c"><b>GTC Argentina</b>San Roque 3460 (B1702BCL)<br>Ciudadela, Buenos Aires
+      <b>WhatsApp</b>+54 9 11 4477-1886
+      <b>Mail</b>info@gtcribbon.com
+      <b>Web</b>www.gtcribbon.com</div></div>
+    <div class="lines">${LINES.map(l=>`<span style="--c:${LC[l.id]}">${l.n}</span>`).join("")}</div>
+  </section>`;
+}
+Promise.all(["500","600","700","800","900","italic 800"].map(w=>document.fonts.load(`${w.includes("italic")?w:"normal "+w} 10pt Montserrat`))).catch(()=>{}).then(()=>document.fonts.ready).then(()=>{
+  build();
+  Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>{document.body.dataset.imgs="1"});
+});
+</script>
+</body>
+</html>
