@@ -47,7 +47,8 @@ button{font:inherit;color:inherit}
 /* Cover */
 .cover{padding-block:16px 8px}
 .slab{position:relative;background:var(--slab);border-radius:34px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);min-height:330px}
-.slab::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;background:repeating-radial-gradient(ellipse at 8% 125%,transparent 0 22px,rgba(255,255,255,.55) 23px 24px)}
+.slab{background:#120d22 url(hero.webp) right center/cover no-repeat}
+.slab::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(14,10,28,.82) 0%,rgba(14,10,28,.55) 38%,rgba(14,10,28,0) 62%)}
 .left{position:relative;z-index:1;display:flex;flex-direction:column;gap:18px;padding-bottom:30px;min-width:0}
 .tab{align-self:flex-start;margin-left:clamp(20px,4vw,48px);background:var(--red);color:#fff;border-radius:0 0 26px 26px;padding:18px clamp(22px,3vw,34px) 20px;text-align:center}
 .tab small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.42em;margin-bottom:8px;padding-left:.42em}
@@ -55,7 +56,7 @@ button{font:inherit;color:inherit}
 .copy{padding-inline:clamp(20px,4vw,48px);display:grid;gap:12px}
 .hand{margin:0;font-weight:800;font-style:italic;font-size:clamp(30px,4.6vw,54px);line-height:.95;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.08);text-wrap:balance}
 .hand u{text-decoration-color:var(--red);text-decoration-thickness:5px;text-underline-offset:7px}
-.copy p{margin:0;max-width:44ch;font-weight:500;color:color-mix(in srgb,var(--ink) 82%,var(--slab))}
+.copy p{margin:0;max-width:44ch;font-weight:500;color:rgba(255,255,255,.82)}
 :root[data-theme="dark"] .copy p{color:var(--muted)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .copy p{color:var(--muted)}}
 .facts{display:flex;gap:8px;flex-wrap:wrap}
@@ -213,10 +214,15 @@ footer{background:#1c1c1b;color:#eeeeec;margin-top:8px}
   .stage{max-height:none}
   .info{overflow:visible}
 }
+@media (min-width:701px) and (max-width:1100px){
+  .slab::after{background:linear-gradient(90deg,rgba(14,10,28,.9) 0%,rgba(14,10,28,.75) 45%,rgba(14,10,28,0) 75%)}
+}
 @media (max-width:700px){
   .slab{grid-template-columns:1fr;border-radius:26px;min-height:0}
   .left{padding-bottom:8px}
-  .stickers{margin:0 16px 0 0;min-height:190px}
+  .slab{background:#120d22}
+  .slab::after{display:none}
+  .stickers{margin:4px 16px 0;min-height:0;aspect-ratio:16/10;border-radius:18px;background:url(hero.webp) 74% center/cover no-repeat}
   .slab{padding-bottom:78px}
   .st{width:118px}.st:nth-child(2){width:132px}
   .st:nth-child(1){left:2%;top:18px}.st:nth-child(2){left:34%;top:4px}.st:nth-child(3){left:66%;top:30px}.st:nth-child(4){display:none}
@@ -253,7 +259,7 @@ footer{background:#1c1c1b;color:#eeeeec;margin-top:8px}
         <p>Teclados, mouse, audio, conectividad y accesorios de la línea GTC, con fichas técnicas, fotos, videos y SKU listos para copiar.</p>
       </div>
     </div>
-    <div class="stickers" id="stickers" aria-label="Productos destacados"></div>
+    <div class="stickers" aria-hidden="true"></div>
     <div class="ltabs" id="ltabs" role="toolbar" aria-label="Líneas"></div>
   </div>
 </header>
@@ -321,7 +327,6 @@ try{const s=JSON.parse(localStorage.getItem("gtc-cat-filters")||"null"); if(s){s
 const save=()=>{try{localStorage.setItem("gtc-cat-filters",JSON.stringify({line:state.line,feats:[...state.feats]}))}catch(e){}};
 
 /* Cover */
-$("#stickers").innerHTML = ["hsg-196","cbg-025","spg-159","tbl-006"].map(s=>{const p=P.find(x=>x.s===s);return `<button class="st" data-p="${s}" aria-label="Ver ${esc(p.c)}"><img src="m/${s}/c.webp" alt="" width="440" height="440"></button>`}).join("");
 
 function renderFilters(){
   $("#ltabs").innerHTML = LINES.map(l=>`<button class="ltab" data-line="${l.id}" data-l="${l.id}" style="--c:${lc(l.id)}" aria-pressed="${state.line===l.id}">${l.n.toUpperCase()}</button>`).join("");
@@ -332,10 +337,11 @@ const playSvg = c=>`<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden=
 function card(p){
   const dots=p.cols.length>1?`<div class="dots">${p.cols.map(c=>`<span class="dot" style="background:${c.c}" title="${esc(c.name)}"></span>`).join("")}</div>`:"";
   const n=p.m?p.m.n:0;
+  const badges=(n>1||(p.m&&p.m.v))?`<div class="badges">${n>1?`<span class="badge">${n} fotos</span>`:""}${p.m&&p.m.v?`<span class="badge vid">${playSvg()} Video</span>`:""}</div>`:"";
   const pic = p.m ? `<img src="m/${p.s}/c.webp" alt="${esc(p.t)} GTC ${esc(p.c)}" loading="lazy" decoding="async" width="440" height="440">`
     : `<div class="ph">${gtcSvg()}<span>Foto próximamente</span></div>`;
   return `<button class="card" data-p="${p.s}" aria-label="${esc(p.c)}, ${esc(p.t)}. Ver ficha">
-    <div class="tile">${pic}${dots}</div>
+    <div class="tile">${pic}${badges}${dots}</div>
     <div class="body"><div class="code">${esc(p.c)}${p.nm?`<em>${esc(p.nm)}</em>`:""}</div><div class="type">${esc(p.t)}</div>
       <dl class="stats">${(p.hl||[]).slice(0,3).map(s=>`<div class="stat"><dt>${esc(s[2])}</dt><dd>${esc(s[0])}${s[1]?" "+esc(s[1]):""}</dd></div>`).join("")}</dl></div>
   </button>`;
