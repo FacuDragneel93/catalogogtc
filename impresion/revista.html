@@ -142,7 +142,7 @@ function prodHTML(p){
     ${p.n?`<div class="note">${esc(p.n)}</div>`:""}
   </div>`;
 }
-const subHTML=(s,n)=>`<div class="sub"><h2>${esc(s.n)}</h2><span>${n} ${n===1?"producto":"productos"}</span></div>`;
+const subHTML=s=>`<div class="sub"><h2>${esc(s.n)}</h2></div>`;
 
 // Máximo de páginas de la revista (8 hojas A4). El armado agranda letra y fotos
 // todo lo posible sin pasarse de este total.
@@ -174,7 +174,7 @@ function paginate(z){
     const queue=[];
     for(const S of SUBS.filter(s=>s.l===L.id)){
       const ps=P.filter(p=>p.u===S.id); if(!ps.length) continue;
-      const sh=subHTML(S,ps.length), shH=h(sh)+subGap;
+      const sh=subHTML(S), shH=h(sh)+subGap;
       tl.subs.push({S,n:ps.length,page:null});
       ps.forEach(p=>{const html=prodHTML(p);queue.push({S,sh,shH,html,hH:h(html)+gap});});
     }
@@ -251,7 +251,7 @@ function tocHTML(toc){
     <h2>Contenido</h2>
     <p class="intro">Productos agrupados por línea y categoría. Cada ficha incluye la foto principal, las especificaciones y los SKU para pedir.</p>
     ${toc.map(t=>`<div class="tl" style="--lc:${LC[t.L.id]}"><h3><i></i>${esc(t.L.n)}</h3>
-      ${t.subs.map(s=>`<div class="te">${esc(s.S.n)} <em>${s.n}</em><span class="dots"></span><b>${s.page.num}</b></div>`).join("")}</div>`).join("")}
+      ${t.subs.map(s=>`<div class="te">${esc(s.S.n)}<span class="dots"></span><b>${s.page.num}</b></div>`).join("")}</div>`).join("")}
     <div class="box"><div><div class="t">Consultas y pedidos</div><p>WhatsApp +54 9 11 4477-1886 · info@gtcribbon.com</p></div></div>
   </div><div class="ft"><b>2</b><span>GTC · Catálogo 2026</span></div></section>`;
 }
