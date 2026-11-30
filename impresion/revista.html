@@ -234,6 +234,8 @@ function innerHTML(pg){
     <div class="ft">${pg.num%2? `<span>GTC · Catálogo 2026</span><b>${pg.num}</b>`:`<b>${pg.num}</b><span>GTC · Catálogo 2026</span>`}</div>
   </section>`;
 }
+// Tapa y contratapa: estas son solo de referencia en pantalla. En el PDF las reemplaza
+// tapas.py con las del catálogo diseñado (tapa-contratapa-origen.pdf).
 function coverHTML(){
   return `<section class="page cover"><div class="img"></div><div class="shade"></div>
     <div class="tab"><small>CATÁLOGO</small><img src="../gtc.png" alt="GTC"></div>

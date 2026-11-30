@@ -1,6 +1,7 @@
 """Arma la revista: toma el PDF de páginas A5 (en orden de lectura) y lo
 impone en hojas A4 apaisadas, doble faz, para doblar al medio y abrochar.
 
+Antes: python tapas.py GTC-Catalogo-2026-paginas-A5.pdf  (pone la tapa/contratapa del catálogo diseñado)
 Uso: python imponer.py GTC-Catalogo-2026-paginas-A5.pdf GTC-Catalogo-2026-imprimir-A4.pdf
 Imprimir a doble faz, "voltear por el borde corto", tamaño real (100 %).
 """
